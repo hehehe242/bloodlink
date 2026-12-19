@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use Carbon\Carbon;
 
 use App\Http\Controllers\Api\AuthController;
@@ -31,7 +32,7 @@ Route::post('/blood-request', function (Request $request) {
         'blood_type'       => $request->blood_type,
         'quantity'         => $request->quantity,
         'delivery_address' => $request->delivery_address,
-        'status'           => 'Pending' 
+        'status'           => 'Pending'
     ]);
 
     return response()->json([
@@ -83,13 +84,35 @@ Route::get('/get-location/{user_id}', function ($user_id) {
 
 // 4. --- ALL ACTIVE RIDERS FOR WEB DASHBOARD ---
 Route::get('/all-active-locations', function () {
+    $userColumns = Schema::getColumnListing('users');
+    $selects = ['rider_locations.*'];
+
+    foreach (['first_name', 'middle_name', 'last_name', 'suffix', 'name', 'email'] as $col) {
+        if (in_array($col, $userColumns, true)) {
+            $selects[] = "users.{$col}";
+        }
+    }
+
     $locations = RiderLocation::join('users', 'rider_locations.user_id', '=', 'users.id')
-        ->select('rider_locations.*', 'users.first_name', 'users.middle_name', 'users.last_name', 'users.suffix')
+        ->select($selects)
         ->get()
         ->map(function ($rider) {
-            $lastPing = Carbon::parse($rider->updated_at);
-            $rider->is_online = $lastPing->diffInSeconds(now()) < 30;
-            $rider->full_name = trim("{$rider->first_name} {$rider->middle_name} {$rider->last_name} {$rider->suffix}");
+            $parts = array_filter([
+                $rider->first_name ?? null,
+                $rider->middle_name ?? null,
+                $rider->last_name ?? null,
+                $rider->suffix ?? null,
+            ]);
+            $fullName = trim(implode(' ', $parts));
+            $rider->full_name = $fullName !== '' ? $fullName : ($rider->name ?? $rider->email ?? 'Rider #' . $rider->user_id);
+
+            if (array_key_exists('is_online', $rider->getAttributes())) {
+                $rider->is_online = (bool) $rider->getAttributes()['is_online'];
+            } else {
+                $lastPing = Carbon::parse($rider->updated_at);
+                $rider->is_online = abs($lastPing->diffInSeconds(now())) < 300;
+            }
+
             return $rider;
         });
 
@@ -103,7 +126,7 @@ Route::get('/all-active-locations', function () {
 Route::get('/active-task/{rider_id}', function ($rider_id) {
     $task = DispatchRequest::with('hospital')
         ->where('rider_id', $rider_id)
-        ->where('status', 'Assigned') 
+        ->where('status', 'Assigned')
         ->first();
 
     if ($task) {
@@ -112,7 +135,7 @@ Route::get('/active-task/{rider_id}', function ($rider_id) {
             'message' => 'New Mission Alert!',
             'data' => [
                 'has_mission' => true,
-                'hospital_name' => $task->hospital->name, 
+                'hospital_name' => $task->hospital->name,
                 'hospital_barangay' => $task->hospital->barangay,
                 'blood_type' => $task->blood_type,
                 'quantity' => $task->quantity,
@@ -125,7 +148,7 @@ Route::get('/active-task/{rider_id}', function ($rider_id) {
         'status' => 'success',
         'data' => [
             'has_mission' => false,
-            'hospital_name' => 'Standby', 
+            'hospital_name' => 'Standby',
             'dropoff_barangay' => 'waiting'
         ]
     ], 200);
@@ -134,7 +157,7 @@ Route::get('/active-task/{rider_id}', function ($rider_id) {
 // 6. --- REAL-TIME HOSPITAL STOCK PROVIDER ---
 Route::get('/hospitals', function () {
     $hospitals = Hospital::with('bloodStocks')->select('id', 'name', 'barangay', 'contact_number')->get();
-    
+
     $hospitals->map(function ($hospital) {
         $availableTypes = $hospital->bloodStocks
             ->where('bags_available', '>', 0)
@@ -169,12 +192,12 @@ Route::get('/user/status/{name}', function ($name) {
         'appointment' => $appointment ? [
             'hospital' => $appointment->hospital_name,
             'date' => $appointment->appointment_date,
-            'status' => $appointment->status 
+            'status' => $appointment->status
         ] : null,
         'emergency' => $emergency ? [
             'hospital' => $emergency->hospital_name,
             'priority' => $emergency->priority,
-            'status' => $emergency->status 
+            'status' => $emergency->status
         ] : null
     ], 200);
 });
@@ -215,11 +238,11 @@ Route::post('/update-rider-status', function (Request $request) {
                 'longitude' => 125.0937, // Default Valencia City coordinate
             ]
         );
-        
+
         // Touch the timestamp so the 30-second radar rule doesn't delete them
         $location = \App\Models\RiderLocation::where('user_id', $request->rider_id)->first();
         if ($location) {
-            $location->touch(); 
+            $location->touch();
         }
     }
 
