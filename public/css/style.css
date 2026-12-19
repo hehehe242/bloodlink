@@ -1,0 +1,853 @@
+/* public/css/style.css */
+
+/* --- Variables & Reset --- */
+:root {
+    --bg-main: #f8fafc;
+    --sidebar-bg: #0f172a;
+    --sidebar-dark: #020617;
+    --sidebar-border: #1e293b;
+    --text-light: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dark: #0f172a;
+    --primary-blue: #2563eb;
+    --danger-red: #dc2626;
+    --danger-light: #fef2f2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+}
+
+/* --- Layout Wrappers --- */
+.layout-wrapper {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 256px;
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+}
+
+.brand {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    background-color: var(--sidebar-dark);
+    font-weight: bold;
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+.blood-drop {
+    color: var(--danger-red);
+    margin-right: 8px;
+}
+
+/* --- Sidebar Navigation --- */
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link .icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+}
+
+.nav-link:hover {
+    background-color: var(--sidebar-border);
+    color: var(--text-light);
+}
+
+.nav-link.active {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+}
+
+/* --- User Profile (Bottom Sidebar) --- */
+.user-profile {
+    padding: 16px;
+    background-color: var(--sidebar-dark);
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    background-color: #334155;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.875rem;
+}
+
+.user-info {
+    margin-left: 12px;
+    overflow: hidden;
+}
+
+.hospital-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.role {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* --- Header --- */
+.top-header {
+    height: 64px;
+    background-color: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 10;
+}
+
+.breadcrumbs a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.breadcrumbs a:hover {
+    color: var(--primary-blue);
+}
+
+.breadcrumbs .separator {
+    margin: 0 8px;
+    color: var(--text-muted);
+}
+
+.breadcrumbs .current-page {
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+/* --- Alert Button & Animation --- */
+.alert-btn {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--text-muted);
+    border-radius: 50%;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.alert-btn .icon {
+    width: 24px;
+    height: 24px;
+}
+
+.alert-btn:hover {
+    color: var(--danger-red);
+    background-color: var(--danger-light);
+}
+
+.notification-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 12px;
+    height: 12px;
+}
+
+.notification-dot .dot {
+    position: relative;
+    display: block;
+    width: 10px;
+    height: 10px;
+    background-color: var(--danger-red);
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.notification-dot .ping {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f87171;
+    border-radius: 50%;
+    animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+    75%, 100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* --- Main Content Area --- */
+.content-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+/* ==========================================
+   DASHBOARD SPECIFIC STYLES
+   ========================================== */
+
+/* --- Page Header --- */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h2 {
+    font-size: 1.5rem;
+    color: var(--sidebar-dark);
+    margin-bottom: 4px;
+}
+
+.page-header p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* --- Metric Cards (Top Row) --- */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.metric-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.metric-card.card-danger { border-left-color: var(--danger-red); }
+.metric-card.card-warning { border-left-color: #f59e0b; }
+
+.metric-title {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--sidebar-dark);
+    margin: 8px 0;
+}
+
+.metric-footer {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Text Colors */
+.text-danger { color: var(--danger-red); }
+.text-warning { color: #d97706; }
+.text-success { color: #16a34a; }
+.text-muted { color: var(--text-muted); }
+
+/* --- Split View (Middle Section) --- */
+.dashboard-split {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* 60/40 Split */
+    gap: 20px;
+}
+
+/* --- Panels (White Containers) --- */
+.panel {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.panel-body {
+    padding: 20px;
+}
+
+.panel-body.p-0 {
+    padding: 0; /* Used for flush tables */
+}
+
+.btn-link {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.btn-link:hover { text-decoration: underline; }
+
+/* --- Data Table (Live Feed) --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.875rem;
+}
+
+.data-table th {
+    background-color: #f8fafc;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Badges */
+.badge {
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-danger { background-color: var(--danger-light); color: var(--danger-red); }
+.badge-warning { background-color: #fef3c7; color: #d97706; }
+.badge-success { background-color: #dcfce7; color: #16a34a; }
+
+/* Status Dots */
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+.status-dot.pending { background-color: #94a3b8; }
+.status-dot.processing { background-color: var(--primary-blue); }
+
+/* --- Watchlist --- */
+.watchlist-item {
+    margin-bottom: 20px;
+}
+
+.watchlist-item:last-child {
+    margin-bottom: 0;
+}
+
+.watch-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.blood-type {
+    font-size: 1.125rem;
+}
+
+.unit-count {
+    font-size: 0.875rem;
+}
+
+/* Progress Bars */
+.progress-track {
+    height: 8px;
+    background-color: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.bg-danger { background-color: var(--danger-red); }
+.bg-warning { background-color: #f59e0b; }
+.bg-success { background-color: #10b981; }
+/* ==========================================
+   PRIORITY QUEUE & MODAL STYLES
+   ========================================== */
+
+/* --- Controls (Search & Filter) --- */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 16px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+}
+
+.form-input, .form-select {
+    padding: 10px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus, .form-select:focus {
+    border-color: var(--primary-blue);
+}
+
+.form-input {
+    width: 300px;
+}
+
+/* --- Triage Table Color Coding --- */
+.triage-table tbody tr {
+    transition: background-color 0.2s;
+}
+
+/* Priority 1 (Red) */
+.row-critical {
+    background-color: #fef2f2; /* Very faint red */
+}
+.row-critical:hover {
+    background-color: #fee2e2;
+}
+
+/* Priority 2 (Yellow) */
+.row-urgent {
+    background-color: #fffbeb; /* Very faint yellow/orange */
+}
+.row-urgent:hover {
+    background-color: #fef3c7;
+}
+
+/* Priority 3 (Normal) */
+.row-normal:hover {
+    background-color: #f8fafc;
+}
+
+.font-bold {
+    font-weight: 600;
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.btn:hover { opacity: 0.9; }
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.btn-success {
+    background-color: #16a34a;
+    color: white;
+}
+
+.btn-outline-danger {
+    background-color: transparent;
+    border: 1px solid var(--danger-red);
+    color: var(--danger-red);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--danger-light);
+}
+
+
+/* --- Modal Overlay & Card --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.6); 
+    backdrop-filter: blur(2px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none; /* Disables clicking when hidden */
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background-color: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+.modal-overlay.active .modal-card {
+    transform: translateY(0);
+}
+
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    font-size: 1.25rem;
+    color: var(--sidebar-dark);
+}
+
+.text-primary { color: var(--primary-blue); }
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover { color: var(--danger-red); }
+
+.modal-body {
+    padding: 24px;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+}
+
+.detail-section h4 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+}
+
+.detail-section p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+/* Inventory Check Box */
+.highlight-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.inventory-match {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #cbd5e1;
+}
+
+.match-item { display: flex; flex-direction: column; }
+.match-item .label { font-size: 0.75rem; color: var(--text-muted); }
+.match-item .value { font-weight: 600; font-size: 1.125rem; }
+
+.stock-status {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.stock-status.success { color: #16a34a; }
+
+.modal-footer {
+    padding: 20px 24px;
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.flex-space {
+    display: flex;
+    justify-content: space-between;
+}
+/* ==========================================
+   INVENTORY GRID & CARD STYLES
+   ========================================== */
+
+/* Utility for Header */
+.text-align-center {
+    align-items: center;
+}
+.mt-10 {
+    margin-top: 10px;
+}
+
+/* --- The Grid --- */
+.inventory-grid {
+    display: grid;
+    /* Auto-fill creates as many columns as will fit on the screen */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+}
+
+/* --- Blood Type Cards --- */
+.blood-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid #e2e8f0;
+    border-top: 5px solid #cbd5e1; /* Default top border */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.blood-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Dynamic Borders based on Status */
+.blood-card.border-danger { border-top-color: var(--danger-red); }
+.blood-card.border-warning { border-top-color: #f59e0b; }
+.blood-card.border-success { border-top-color: #10b981; }
+
+/* Card Header */
+.blood-card .card-header {
+    padding: 20px 20px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: none;
+}
+
+.blood-type-lg {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--sidebar-dark);
+}
+
+.status-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Card Body */
+.blood-card .card-body {
+    padding: 0 20px 20px;
+    flex-grow: 1;
+}
+
+.unit-display {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.unit-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--sidebar-dark);
+}
+
+.unit-label {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* Card Actions (The + and - Buttons) */
+.card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+}
+
+.action-btn {
+    padding: 16px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    outline: none;
+}
+
+.action-btn:hover {
+    background-color: #e2e8f0;
+    color: var(--sidebar-dark);
+}
+
+.action-btn.add {
+    border-left: 1px solid #e2e8f0;
+    color: var(--primary-blue);
+}
+
+.action-btn.add:hover {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+/* Reusing existing Progress Bar CSS from the Dashboard */
+.progress-track {
+    height: 8px;
+    background-color: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+/* ==========================================
+   ADMINISTRATION & AUDIT LOG STYLES
+   ========================================== */
+
+/* --- Tab Navigation --- */
+.tabs-header {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+}
+
+.tab-btn {
+    padding: 16px 24px;
+    background: none;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.tab-btn:hover {
+    color: var(--sidebar-dark);
+}
+
+.tab-btn.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+    background-color: white;
+}
+
+/* --- Export Outline Button --- */
+.btn-outline {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    color: var(--sidebar-dark);
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-outline:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+}
+
+/* --- Audit Log Specifics --- */
+.audit-table th {
+    background-color: #f1f5f9; /* Slightly darker header for logs */
+}
+
+/* Use a monospace font for timestamps and IPs to make it look like a secure system log */
+.log-time, .log-ip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    color: #475569;
+}
+
+.text-primary {
+    color: var(--primary-blue);
+}
